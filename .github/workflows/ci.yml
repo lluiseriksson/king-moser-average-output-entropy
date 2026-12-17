@@ -1,0 +1,77 @@
+name: Verify 5-Layer Proof Package
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip mpmath numpy pytest matplotlib
+      - name: Layer 1 - Zero-float AST (0,0,0) and TeX digit parity
+        run: python verify/verify_zero_float.py --check-tex paper/main.tex
+      - name: Layer 2 - 50-digit high-precision mpmath check
+        run: python verify/hp_check.py
+      - name: Layer 3 - Adversarial pytest suite (-W error)
+        run: pytest -W error tests/test_adversarial.py
+      - name: Regenerate 300-DPI figures
+        run: python verify/make_figures.py
+
+  lean-formalization:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean 4.36.0 Init-only package (-DwarningAsError=true)
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean AuditAxioms.lean | tee axioms.log
+          python3 -c '
+          import pathlib, sys
+          log = pathlib.Path("axioms.log").read_text(encoding="utf-8")
+          for banned in ("sorryAx", "Lean.ofReduceBool", "Lean.trustCompiler", "Classical.choice"):
+              if banned in log:
+                  sys.exit(f"Banned axiom found: {banned}")
+          for p in pathlib.Path(".").rglob("*.lean"):
+              if ".lake" in p.parts:
+                  continue
+              txt = p.read_text(encoding="utf-8")
+              for tok in ("sorry", "admit", "native_decide"):
+                  if tok in txt:
+                      sys.exit(f"Banned token {tok} found in {p}")
+          print("LEAN_AUDIT_PASS")
+          '
+
+  latex-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-science
+      - name: Compile manuscript and check zero warnings/overfull
+        working-directory: paper
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error main.tex
+          pdflatex -interaction=nonstopmode -halt-on-error main.tex
+          python3 -c '
+          import pathlib, sys
+          log = pathlib.Path("main.log").read_text(encoding="utf-8", errors="replace")
+          bad = [ln for ln in log.splitlines() if any(k in ln for k in ("Overfull", "Underfull", "LaTeX Warning", "Undefined"))]
+          if bad:
+              sys.exit("LaTeX warnings found:\n" + "\n".join(bad))
+          print("LATEX_CLEAN_PASS")
+          '
