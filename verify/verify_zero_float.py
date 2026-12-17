@@ -354,10 +354,18 @@ def iv_C_LO(r: Fraction, pi_iv: Iv, ln2_iv: Iv, gamma_iv: Iv) -> Iv:
     return num / Iv(abs(r - 1))
 
 
-def iv_L_low(r: int, ln2_iv: Iv, gamma_iv: Iv) -> Iv:
-    assert r >= 2
-    ln_fact = iv_ln_frac(Fraction(int_factorial(r)), ln2_iv)
-    return (ln_fact + Iv(r) * gamma_iv) / Iv(r - 1)
+def iv_L_low(r: Fraction, pi_iv: Iv, ln2_iv: Iv, gamma_iv: Iv) -> Iv:
+    if not isinstance(r, Fraction):
+        r = Fraction(r)
+    assert r > 1
+    if r.denominator == 1:
+        ln_gam = iv_ln_frac(Fraction(int_factorial(r.numerator)), ln2_iv)
+    elif r == Fraction(3, 2):
+        # Gamma(5/2) = (3/4) * sqrt(pi)
+        ln_gam = iv_ln_frac(Fraction(3, 4), ln2_iv) + Iv(Fraction(1, 2)) * iv_ln_iv(pi_iv, ln2_iv)
+    else:
+        raise ValueError(f"Unsupported rational r={r}")
+    return (ln_gam + Iv(r) * gamma_iv) / Iv(r - 1)
 
 
 def iv_delta_rad(D: int, r: int, ln2_iv: Iv, gamma_iv: Iv) -> Iv:
@@ -447,11 +455,13 @@ def run_all_certifications():
     e_ln_z = -(gamma_iv + ln2_iv) / Iv(2)
     shift = e_ln_z - iv_ln_iv(a0_iv, ln2_iv)
     lam2_sq_iv = (pi_iv.pow_int(2) / Iv(8)) + shift.pow_int(2)
+    pi_sq_over_8_iv = pi_iv.pow_int(2) / Iv(8)
     lam2_iv = Iv(iv_sqrt_frac(lam2_sq_iv.lo, 90).lo, iv_sqrt_frac(lam2_sq_iv.hi, 90).hi)
 
     res_ratio_iv = (gamma_iv + ln2_iv) / gamma_iv
 
     print(f"pi         = {pi_iv.format_dec(12)}")
+    print(f"pi^2/8     = {pi_sq_over_8_iv.format_dec(12)}")
     print(f"ln(2)      = {ln2_iv.format_dec(12)}")
     print(f"gamma      = {gamma_iv.format_dec(12)}")
     print(f"a_0        = {a0_iv.format_dec(12)}  (in (2/3, 17/25))")
@@ -461,11 +471,12 @@ def run_all_certifications():
 
     for r in range(1, 201):
         assert int_odd_double_factorial(r) * (2 ** r) == int_binom(2 * r, r) * int_factorial(r)
-    print("PASS: (2r-1)!! * 2^r == binom(2r, r) * r! verified for all r = 1..200.")
+    print("PASS: Exact integer identity (2r-1)!! * 2^r == binom(2r, r) * r! verified for r = 1..200.")
 
     results = {
         "constants": {
             "pi_6": pi_iv.format_dec(6),
+            "pi_sq_over_8_6": pi_sq_over_8_iv.format_dec(6),
             "ln2_6": ln2_iv.format_dec(6),
             "gamma_6": gamma_iv.format_dec(6),
             "a0_6": a0_iv.format_dec(6),
@@ -499,17 +510,20 @@ def run_all_certifications():
             "C_LO_nats_6": c_nats.format_dec(6),
             "C_LO_bits_6": c_bits.format_dec(6),
         }
-        if r_frac.denominator == 1 and r_frac.numerator >= 2:
-            ri = r_frac.numerator
-            l_nats = iv_L_low(ri, ln2_iv, gamma_iv)
+        if r_frac > 1:
+            l_nats = iv_L_low(r_frac, pi_iv, ln2_iv, gamma_iv)
             l_bits = l_nats / ln2_iv
             diff_nats = c_nats - l_nats
-            exact_diff = iv_ln_frac(Fraction(int_binom(2 * ri, ri)), ln2_iv) / Iv(ri - 1)
-            assert max(diff_nats.lo, exact_diff.lo) <= min(diff_nats.hi, exact_diff.hi)
+            if r_frac.denominator == 1:
+                ri = r_frac.numerator
+                exact_diff = iv_ln_frac(Fraction(int_binom(2 * ri, ri)), ln2_iv) / Iv(ri - 1)
+                assert max(diff_nats.lo, exact_diff.lo) <= min(diff_nats.hi, exact_diff.hi)
+                entry["diff_nats_6"] = exact_diff.format_dec(6)
+            else:
+                entry["diff_nats_6"] = diff_nats.format_dec(6)
             ratio = c_nats / l_nats
             entry["L_nats_6"] = l_nats.format_dec(6)
             entry["L_bits_6"] = l_bits.format_dec(6)
-            entry["diff_nats_6"] = exact_diff.format_dec(6)
             entry["ratio_6"] = ratio.format_dec(6)
         results["bounds"][r_str] = entry
         print(
@@ -522,7 +536,7 @@ def run_all_certifications():
             drad = iv_delta_rad(D, r, ln2_iv, gamma_iv)
             assert drad.lo > 0
             l_d = iv_L_D(D, r, ln2_iv)
-            l_inf = iv_L_low(r, ln2_iv, gamma_iv)
+            l_inf = iv_L_low(Fraction(r), pi_iv, ln2_iv, gamma_iv)
             rhs = l_inf - drad / Iv(r - 1)
             assert max(l_d.lo, rhs.lo) <= min(l_d.hi, rhs.hi)
             c_d = iv_C_LO(Fraction(r), pi_iv, ln2_iv, gamma_iv) - drad / Iv(r - 1)
@@ -532,7 +546,7 @@ def run_all_certifications():
                 "L_D_nats_6": l_d.format_dec(6),
                 "C_LO_D_nats_6": c_d.format_dec(6),
             }
-    print("PASS: Finite-D radial identity L_D(r) == L(r) - Delta_rad(D,r)/(r-1) certified.")
+    print("PASS: Interval-overlap numerical consistency verified for L_D(r) and L(r) - Delta_rad(D,r)/(r-1).")
 
     for r in (2, 3, 4, 10, 100):
         cr = certify_table1_root_c(r)
@@ -545,10 +559,10 @@ def run_all_certifications():
         }
         print(f"Table 1 r={r:>3}: c_r={cr.format_dec(6)}, d_r={dr.format_dec(6)}, gap={(dr - cr).format_dec(6)}")
 
-    for r in (2, 3, 4, 10):
+    for r in (2, 3, 4, 10, 100):
         k0 = iv_K0(r, a0_iv, ln2_iv)
         results["K0"][str(r)] = k0.format_dec(6)
-        print(f"K_0({r:>2}) = {k0.format_dec(6)}")
+        print(f"K_0({r:>3}) = {k0.format_dec(6)}")
 
     out_path = pathlib.Path(__file__).parent / "certified_constants.json"
     out_path.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
@@ -556,31 +570,86 @@ def run_all_certifications():
     return results
 
 
+def _extract_table_rows(tex: str, label: str):
+    """Parse every data row (between \\midrule and \\bottomrule) of a labeled LaTeX table."""
+    marker = f"\\label{{{label}}}"
+    pos = tex.find(marker)
+    assert pos != -1, f"Table label {label} not found"
+    mid = tex.find("\\midrule", pos)
+    bot = tex.find("\\bottomrule", mid)
+    assert mid != -1 and bot != -1, f"Malformed booktabs table for {label}"
+    body = tex[mid + len("\\midrule"):bot]
+    rows = []
+    for raw_line in body.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("%"):
+            continue
+        if line.endswith("\\\\"):
+            line = line[:-2].strip()
+        cells = [c.strip().strip("$") for c in line.split("&")]
+        rows.append(cells)
+    return rows
+
+
 def check_tex_parity(tex_path: pathlib.Path, results: dict):
-    """Verify every certified numerical constant printed in paper/main.tex matches digit-for-digit."""
+    """Parse every numerical cell of Tables 1, 2, and Appendix Table 4 by row and column,
+    plus all standalone prose constants, rejecting swapped, missing, or misplaced values."""
     tex = tex_path.read_text(encoding="utf-8")
-    required = [
+    checked = 0
+
+    prose_required = [
+        results["constants"]["gamma_6"],
         results["constants"]["a0_6"],
         results["constants"]["Lambda2_sq_6"],
+        results["constants"]["pi_sq_over_8_6"],
         results["constants"]["residue_C_LO_6"],
-        results["constants"]["residue_L_6"],
         results["constants"]["residue_ratio_4"],
         results["constants"]["asymp_diff_2ln2_6"],
     ]
-    for r_str in ("1/2", "3/2", "2", "3", "4", "5", "10", "100"):
-        b = results["bounds"][r_str]
-        required.append(b["C_LO_nats_6"])
-        required.append(b["C_LO_bits_6"])
-        if "L_nats_6" in b:
-            required.append(b["L_nats_6"])
-            required.append(b["ratio_6"])
-    for r_str in ("2", "3", "4", "10", "100"):
-        t = results["table1"][r_str]
-        required.append(t["c_r_6"])
-        required.append(t["d_r_6"])
-    missing = [val for val in required if val not in tex]
-    assert not missing, f"Missing or mismatched certified constants in {tex_path}: {missing}"
-    print(f"TEX_PARITY_PASS: All {len(required)} certified constants verified digit-for-digit in {tex_path}.")
+    for val in prose_required:
+        assert val in tex, f"Missing standalone constant {val} in {tex_path}"
+        checked += 1
+
+    rows_bounds = _extract_table_rows(tex, "tab:bounds")
+    expected_r_order = ["1/2", "3/2", "2", "3", "4", "5", "10", "100"]
+    assert len(rows_bounds) == len(expected_r_order)
+    for row, r_key in zip(rows_bounds, expected_r_order):
+        assert len(row) == 5 and row[0] == r_key, f"Unexpected row in tab:bounds: {row}"
+        b = results["bounds"][r_key]
+        assert row[1] == b["C_LO_nats_6"], f"tab:bounds r={r_key} col1 {row[1]} != {b['C_LO_nats_6']}"
+        assert row[2] == b["C_LO_bits_6"], f"tab:bounds r={r_key} col2 {row[2]} != {b['C_LO_bits_6']}"
+        checked += 2
+        if r_key == "1/2":
+            assert "n/a" in row[3] and "n/a" in row[4]
+        else:
+            assert row[3] == b["L_nats_6"], f"tab:bounds r={r_key} col3 {row[3]} != {b['L_nats_6']}"
+            assert row[4] == b["ratio_6"], f"tab:bounds r={r_key} col4 {row[4]} != {b['ratio_6']}"
+            checked += 2
+
+    rows_t1 = _extract_table_rows(tex, "tab:table1")
+    expected_t1 = ["2", "3", "4", "10", "100"]
+    assert len(rows_t1) == len(expected_t1)
+    for row, r_key in zip(rows_t1, expected_t1):
+        assert len(row) == 5 and row[0] == r_key, f"Unexpected row in tab:table1: {row}"
+        t = results["table1"][r_key]
+        assert row[1] == t["c_r_6"], f"tab:table1 r={r_key} c_r mismatch"
+        assert row[2] == t["d_r_6"], f"tab:table1 r={r_key} d_r mismatch"
+        assert row[3] == t["gap_width_6"], f"tab:table1 r={r_key} gap mismatch"
+        assert row[4] == results["K0"][r_key], f"tab:table1 r={r_key} K0 mismatch"
+        checked += 4
+
+    rows_fd = _extract_table_rows(tex, "tab:finiteD")
+    expected_fd = [("2", "2"), ("3", "2"), ("4", "3"), ("10", "2"), ("100", "2"), ("100", "4")]
+    assert len(rows_fd) == len(expected_fd)
+    for row, (d_key, r_key) in zip(rows_fd, expected_fd):
+        assert len(row) == 5 and row[0] == d_key and row[1] == r_key, f"Unexpected row in tab:finiteD: {row}"
+        f = results["finite_D"][f"D={d_key},r={r_key}"]
+        assert row[2] == f["Delta_rad_6"], f"tab:finiteD D={d_key},r={r_key} Delta_rad mismatch"
+        assert row[3] == f["L_D_nats_6"], f"tab:finiteD D={d_key},r={r_key} L_D mismatch"
+        assert row[4] == f["C_LO_D_nats_6"], f"tab:finiteD D={d_key},r={r_key} C_LO_D mismatch"
+        checked += 3
+
+    print(f"TEX_PARITY_PASS: All {checked} cell-indexed table entries and prose constants verified in {tex_path}.")
 
 
 if __name__ == "__main__":

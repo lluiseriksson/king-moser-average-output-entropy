@@ -90,6 +90,8 @@ def main():
             d_r = mp.findroot(f_d, (mp.mpf("0.6"), mp.mpf("0.9999")), solver="bisect", tol=mp.mpf("1e-50"))
             assert abs(c_r - mp.mpf(cert["table1"][str(r)]["c_r_6"])) < mp.mpf("6e-7")
             assert abs(d_r - mp.mpf(cert["table1"][str(r)]["d_r_6"])) < mp.mpf("6e-7")
+            k0_hp = mp.log(1 + (2**r * mp.gamma(r + mp.mpf("0.5")) / mp.sqrt(pi)) / (a0 ** (2 * r))) / (2 * r)
+            assert abs(k0_hp - mp.mpf(cert["K0"][str(r)])) < mp.mpf("6e-7")
 
     print("HP_ALL_PASS")
 

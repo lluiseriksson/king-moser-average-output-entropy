@@ -58,7 +58,7 @@ where $C_{\mathrm{LO}}(r) := \bigl(\ln\Gamma(r+\tfrac{1}{2}) - \tfrac{1}{2}\ln\p
 
 \section{Introduction}
 
-Understanding how tensor powers $\mathcal{A}^{\otimes n}$ of a quantum channel $\mathcal{A} : M_d(\C) \to M_{d'}(\C)$ act on high-dimensional entangled input states is a central problem in quantum information theory. Following Hastings' counterexample~\cite{hastings2009} to the additivity of minimal output entropy and randomization studies of typical output states~\cite{hayden2006}, King and Moser~\cite{kingmoser2011} introduced the \emph{average R\'enyi output entropy} of a finite-dimensional quantum channel $\mathcal{E} : M_D(\C) \to M_{D'}(\C)$: for $r > 0$, $r \neq 1$,
+Understanding how tensor powers $\mathcal{A}^{\otimes n}$ of a quantum channel $\mathcal{A} : M_d(\C) \to M_{d'}(\C)$ act on high-dimensional entangled input states is a central problem in quantum information theory. Following Hastings' counterexample~\cite{hastings2009} to the additivity of minimal output entropy and geometric/randomization analyses of typical output states~\cite{hayden2006,aubrun2011}, King and Moser~\cite{kingmoser2011} introduced the \emph{average R\'enyi output entropy} of a finite-dimensional quantum channel $\mathcal{E} : M_D(\C) \to M_{D'}(\C)$: for $r > 0$, $r \neq 1$,
 \begin{equation}\label{eq:def-Sbar-beta}
 \Srbar(\mathcal{E}) := \E_{\ket{\phi}}\!\left[\frac{1}{1-r}\ln \Tr\bigl(\mathcal{E}(\ketbra{\phi}{\phi})^r\bigr)\right],
 \qquad
@@ -72,37 +72,37 @@ By Jensen's inequality applied to the concave function $\ln$, one has $\Srbar(\m
 \qquad
 \brreg(\mathcal{A}) := \liminf_{n\to\infty}\frac{1}{n}\beta_r(\mathcal{A}^{\otimes n}),
 \end{equation}
-and formulated two closely linked conjectures for all $r \ge 1$:
+and formulated two closely linked conjectures for all $r \ge 1$ (throughout, theorem, equation, and section citations to~\cite{kingmoser2011} refer to the arXiv v2 numbering):
 \begin{enumerate}[label=(\roman*), leftmargin=2.2em]
-\item \emph{General conjecture} (Section~I, following Eq.~(2) of~\cite{kingmoser2011}): $\Srreg(\mathcal{A}) = \brreg(\mathcal{A})$ for every finite-dimensional quantum channel $\mathcal{A}$ and all $r \ge 1$.
-\item \emph{Qubit depolarizing conjecture} (Section~I, following Theorem~3 of~\cite{kingmoser2011}): for the qubit depolarizing channel $\Delta_\lambda(\rho) = \lambda \rho + \frac{1-\lambda}{2}I$ ($\lambda \in [-1/3, 1]$), $\Srreg(\Delta_\lambda) = \brreg(\Delta_\lambda)$ for all $\lambda$ and all $r \ge 1$.
+\item \emph{General conjecture} (Section~1, following Eq.~(2) of~\cite{kingmoser2011}): $\Srreg(\mathcal{A}) = \brreg(\mathcal{A})$ for every finite-dimensional quantum channel $\mathcal{A}$ and all $r \ge 1$.
+\item \emph{Qubit depolarizing conjecture} (Section~1, following Theorem~6 of~\cite{kingmoser2011}): for the qubit depolarizing channel $\Delta_\lambda(X) = \lambda X + \frac{1-\lambda}{2}\Tr(X)I$ ($\lambda \in [-1/3, 1]$), $\Srreg(\Delta_\lambda) = \brreg(\Delta_\lambda)$ for all $\lambda$ and all $r \ge 1$.
 \end{enumerate}
 
-Using Weingarten calculus over the symmetric group $\mathrm{Sym}(r)$, King and Moser~\cite{kingmoser2011} derived a general formula for $\brreg(\mathcal{A})$ at integer $r \ge 2$ (Theorem~2 and Corollary~1 of~\cite{kingmoser2011}), proved equality for unital entanglement-breaking channels satisfying a trace-positivity condition (Theorem~1(b)), and computed $\brreg(\Delta_\lambda)$ explicitly for all integer $r \ge 2$ and $\lambda \in [0, 1]$ (Theorem~3(a)):
+Using Weingarten calculus over the symmetric group $\mathrm{Sym}(r)$, King and Moser~\cite{kingmoser2011} derived a general formula for $\brreg(\mathcal{A})$ at integer $r \ge 2$ (Theorem~4 and Corollary~5 of~\cite{kingmoser2011}), proved equality for unital entanglement-breaking channels satisfying a trace-positivity condition (Theorem~1(b)), and computed $\brreg(\Delta_\lambda)$ explicitly for all integer $r \ge 2$ and $\lambda \in [0, 1]$ (Theorem~6(a), Eq.~(22)):
 \begin{equation}\label{eq:km-depol}
 \brreg(\Delta_\lambda) = \lim_{n\to\infty}\frac{1}{n}\beta_r(\Delta_\lambda^{\otimes n})
 = \min\!\left\{1,\; \frac{2r - \log_2\bigl[(1+3\lambda)^r + 3(1-\lambda)^r\bigr]}{r-1}\right\} \quad (\text{bits}).
 \end{equation}
-To compare $\Srbar(\Delta_\lambda^{\otimes n})$ with $\beta_r(\Delta_\lambda^{\otimes n})$, however, King and Moser relied on L\'evy's lemma applied directly to $f(\ket{\phi}) = \Tr(\Delta_\lambda^{\otimes n}(\ketbra{\phi}{\phi})^r)$. Their Lipschitz bound $\eta \le \sqrt{2}\,r\kappa^n$ with $\kappa = \lambda + (1-\lambda)/\sqrt{2}$ yielded concentration only when $Q_{\max}/2^r > \kappa/\sqrt{2}$, proving $\Srreg(\Delta_\lambda) = \brreg(\Delta_\lambda)$ and almost-sure convergence of $\frac{1}{n}S_r(\Delta_\lambda^{\otimes n}(\ketbra{\phi_n}{\phi_n}))$ solely on $J_r = [0, c_r] \cup [d_r, 1]$ (Theorem~3(b), Table~1, and the Proposition in Section~II.E of~\cite{kingmoser2011}), leaving an open gap $(c_r, d_r)$ for every $r \ge 2$ (for instance $(0.577, 0.732)$ at $r=2$, $(0.500, 0.835)$ at $r=3$, and $(0.338, 0.995)$ at $r=100$) that widens toward the entire non-entanglement-breaking regime $(1/3, 1)$ as $r \to \infty$.
+To compare $\Srbar(\Delta_\lambda^{\otimes n})$ with $\beta_r(\Delta_\lambda^{\otimes n})$, King and Moser used two distinct mechanisms: in the low-$\lambda$ regime $[0, c_r]$, $\beta_r^{\mathrm{reg}}(\Delta_\lambda) = 1$ matches the maximal single-qubit entropy bound $\overline{S}_r \le 1$, squeezing $\Srreg(\Delta_\lambda)$ to $1$; in the high-$\lambda$ regime, they applied L\'evy's lemma directly to $f(\ket{\phi}) = \Tr(\Delta_\lambda^{\otimes n}(\ketbra{\phi}{\phi})^r)$ using the Lipschitz bound $\eta \le \sqrt{2}\,r\kappa^n$ with $\kappa = \lambda + (1-\lambda)/\sqrt{2}$ (Proposition~18, Section~3.2 of~\cite{kingmoser2011}). This concentration argument required the strict threshold $Q_{\max}/2^r > \kappa/\sqrt{2}$ (Eq.~(25) of~\cite{kingmoser2011}), establishing $\Srreg(\Delta_\lambda) = \brreg(\Delta_\lambda)$ and almost-sure convergence of $\frac{1}{n}S_r(\Delta_\lambda^{\otimes n}(\ketbra{\phi_n}{\phi_n}))$ only on $J_r = [0, c_r] \cup [d_r, 1]$ (Theorem~6(b), Eq.~(23), Table~1, and Proposition~8 in Section~2.6.3 of~\cite{kingmoser2011}), leaving an open gap $(c_r, d_r)$ for every integer $r \ge 2$ (for instance $(0.577, 0.732)$ at $r=2$, $(0.500, 0.835)$ at $r=3$, and $(0.338, 0.995)$ at $r=100$) that widens toward $(1/3, 1)$ as $r \to \infty$.
 
 \paragraph{Main contributions.}
 We bypass Lipschitz bounds completely by uncovering a convex-geometric structure intrinsic to every quantum channel. For any completely positive linear map $\mathcal{E} : M_D(\C) \to M_{D'}(\C)$ and any real $r \in [1/2, \infty)$, the functional
 \begin{equation}\label{eq:norm-def}
 \|g\|_{\mathcal{E}, r} := \Bigl(\Tr\bigl(\mathcal{E}(\ketbra{g}{g})^r\bigr)\Bigr)^{\frac{1}{2r}}
 \end{equation}
-is a continuous, $\C$-circular seminorm on $\C^D \cong \R^{2D}$ (and a norm whenever $\mathcal{E}$ is trace-preserving), because the Kraus column operator $T(g)$ satisfies $\mathcal{E}(\ketbra{g}{g}) = T(g)T(g)^*$ and hence $\|g\|_{\mathcal{E},r} = \|T(g)\|_{S_{2r}}$ (Lemma~\ref{lem:norm}). For general nonzero positive (not necessarily completely positive) maps and $r \in [1, \infty)$, Schatten $L_r$-$L_{r'}$ duality yields the same seminorm property. Writing a standard real Gaussian vector $G \sim \mathcal{N}_{\R}(0, I_{2D})$ in polar form $G = \|G\|_2 \cdot \phi$ decouples the spherical entropy gap from the radial $\chi^2_{2D}$ fluctuation identically, after which the Gaussian S-inequality of Lata\l{}a and Oleszkiewicz~\cite{latala1999} gives a zero-slack comparison against a one-dimensional standard normal variable $Z \sim \mathcal{N}(0, 1)$.
+is a continuous, $\C$-circular seminorm on $\C^D \cong \R^{2D}$ (and a norm whenever $\mathcal{E}$ is trace-preserving), because the Kraus column operator $T(g)$ satisfies $\mathcal{E}(\ketbra{g}{g}) = T(g)T(g)^*$ and hence $\|g\|_{\mathcal{E},r} = \|T(g)\|_{S_{2r}}$ (Lemma~\ref{lem:norm}; related Schatten-norm viewpoints on channel outputs appear in~\cite{aubrun2011}). For general nonzero positive (not necessarily completely positive) maps and $r \in [1, \infty)$, Schatten $L_r$-$L_{r'}$ duality yields the same seminorm property. Writing a standard real Gaussian vector $G \sim \mathcal{N}_{\R}(0, I_{2D})$ in polar form $G = \|G\|_2 \cdot \phi$ decouples the spherical entropy gap from the radial $\chi^2_{2D}$ fluctuation identically, after which the Gaussian S-inequality of Lata\l{}a and Oleszkiewicz~\cite{latala1999} gives a zero-slack comparison against a one-dimensional standard normal variable $Z \sim \mathcal{N}(0, 1)$.
 
 This yields four main theorems:
 \begin{itemize}[leftmargin=1.6em]
-\item \textbf{Theorem~\ref{thm:nonasymp}} establishes a universal, dimension-free non-asymptotic bound $C_{\mathrm{LO}}(r)$ (sharpened by the exact finite-$D$ radial term $-\Delta_{\mathrm{rad}}(D, r)/|r-1|$) on $|\Srbar(\mathcal{E}) - \beta_r(\mathcal{E})|$ and a universal dimension-free variance bound on $S_r(\mathcal{E}(\ketbra{\phi}{\phi}))$ for every CPTP channel and all real $r \in [1/2, \infty)$ (with exact identity $\overline{S}_1(\mathcal{E}) = \beta_1(\mathcal{E})$ at $r = 1$), as well as for all nonzero positive maps at $r \in (1, \infty)$.
-\item \textbf{Theorem~\ref{thm:resolution}} resolves the general King and Moser conjecture unconditionally for every finite-dimensional quantum channel $\mathcal{A}$ and every real $r \in [1/2, \infty)$ with quantitative rate $O_r(1/n)$, and proves universal exponential, almost-sure, and $L^q$ concentration of $\frac{1}{n}S_r(\mathcal{A}^{\otimes n}(\ketbra{\phi_n}{\phi_n})) - \frac{1}{n}\beta_r(\mathcal{A}^{\otimes n}) \to 0$ for all $r \in [1/2, \infty)\setminus\{1\}$ and all $q \in [1, \infty)$.
-\item \textbf{Theorem~\ref{thm:depol}} closes the entire open interval $(c_r, d_r)$ in King and Moser's Theorem~3(b) and Table~1 for every integer $r \ge 2$, proves $\Srreg(\Delta_\lambda) = \brreg(\Delta_\lambda)$ for all $\lambda \in [-1/3, 1]$ and all real $r \in [1/2, \infty)$, and extends King and Moser's almost-sure convergence proposition from $J_r$ to all $\lambda \in [0, 1]$.
-\item \textbf{Theorem~\ref{thm:sharp}} constructs an explicit entanglement-breaking channel family $\mathcal{E}_{D,M}$ achieving the exact finite-$D$ limit $L_D(r) = L(r) - \Delta_{\mathrm{rad}}(D, r)/(r-1)$ and large-$D$ limit $L(r) = (\ln\Gamma(r+1) + r\gamma)/(r-1)$, proving that $C_{\mathrm{LO}}(r)$ captures both the exact $\Theta((r-1)^{-1})$ pole as $r \to 1^+$ and the exact leading $\ln r$ growth as $r \to \infty$, with $C_{\mathrm{LO}}(r)/L(r) \to 1$.
+\item \textbf{Theorem~\ref{thm:nonasymp}} establishes a universal, dimension-free non-asymptotic bound $C_{\mathrm{LO}}(r)$ (sharpened by the exact finite-$D$ radial term $-\Delta_{\mathrm{rad}}(D, r)/|r-1|$) on $|\Srbar(\mathcal{E}) - \beta_r(\mathcal{E})|$ for every CPTP channel and all real $r \in [1/2, \infty)$ (with exact identity $\overline{S}_1(\mathcal{E}) = \beta_1(\mathcal{E})$ at $r = 1$), a dimension-free variance bound on $S_r(\mathcal{E}(\ketbra{\phi}{\phi}))$ for all $r \in [1/2, \infty) \setminus \{1\}$, and the same bounds for all nonzero positive maps at $r \in (1, \infty)$.
+\item \textbf{Theorem~\ref{thm:resolution}} resolves the general King and Moser conjecture unconditionally for every finite-dimensional quantum channel $\mathcal{A}$ (including rectangular channels $D \neq D'$) and every real $r \in [1/2, \infty)$ with quantitative rate $O_r(1/n)$, and proves universal exponential, almost-sure, and $L^q$ concentration of $\frac{1}{n}S_r(\mathcal{A}^{\otimes n}(\ketbra{\phi_n}{\phi_n})) - \frac{1}{n}\beta_r(\mathcal{A}^{\otimes n}) \to 0$ for all $r \in [1/2, \infty)\setminus\{1\}$ and all $q \in [1, \infty)$.
+\item \textbf{Theorem~\ref{thm:depol}} closes the entire open interval $(c_r, d_r)$ in King and Moser's Theorem~6(b) and Table~1 for every integer $r \ge 2$, proves $\Srreg(\Delta_\lambda) = \brreg(\Delta_\lambda)$ for all $\lambda \in [-1/3, 1]$ and all real $r \in [1/2, \infty)$, and extends King and Moser's Proposition~8 on almost-sure convergence from $J_r$ to all $\lambda \in [0, 1]$.
+\item \textbf{Theorem~\ref{thm:sharp}} constructs an explicit entanglement-breaking channel family $\mathcal{E}_{D,M}$ achieving the exact finite-$D$ limit $L_D(r) = L(r) - \Delta_{\mathrm{rad}}(D, r)/(r-1)$ and large-$D$ limit $L(r) = (\ln\Gamma(r+1) + r\gamma)/(r-1)$, proving that $C_{\mathrm{LO}}(r)$ captures both the exact pole order $\Theta((r-1)^{-1})$ as $r \to 1^+$ (with residue bracketed in $[\gamma, \gamma + \ln 2]$) and the exact leading term $\ln r$ as $r \to \infty$ (with $C_{\mathrm{LO}}(r)/L(r) \to 1$).
 \end{itemize}
 
 \section{Norm Representations and Gaussian Log-Moment Bounds}
 
-Throughout, we identify $\C^D$ with $\R^{2D}$ via $g = (x_1 + i y_1, \dots, x_D + i y_D) \mapsto (x_1, y_1, \dots, x_D, y_D)$, so that the standard real Gaussian vector $G \sim \mathcal{N}_{\R}(0, I_{2D})$ has $2D$ i.i.d.\ $\mathcal{N}(0, 1)$ real coordinates and Euclidean norm $R := \|G\|_2$ satisfying $R^2 \sim \chi^2_{2D}$, i.e., $R^2 = 2W$ with $W \sim \mathrm{Gamma}(D, 1)$. By orthogonal invariance of $\mathcal{N}_{\R}(0, I_{2D})$, the normalized vector $\phi := G/R$ is Haar-uniform on $\mathbb{S}^{2D-1}$ and independent of $R$. Let $\gamma_M$ denote the standard Gaussian probability measure on $\R^M$, $\Phi(x) := \Prob(Z \le x)$ the standard normal distribution function for $Z \sim \mathcal{N}(0, 1)$, $\gamma \approx 0.577216$ the Euler-Mascheroni constant, and $\psi(z) := \Gamma'(z)/\Gamma(z)$ the digamma function.
+Throughout, we identify $\C^D$ with $\R^{2D}$ via $g = (x_1 + i y_1, \dots, x_D + i y_D) \mapsto (x_1, y_1, \dots, x_D, y_D)$, so that the standard real Gaussian vector $G \sim \mathcal{N}_{\R}(0, I_{2D})$ has $2D$ i.i.d.\ $\mathcal{N}(0, 1)$ real coordinates and Euclidean norm $R := \|G\|_2$ satisfying $R^2 \sim \chi^2_{2D}$. We write $\mathrm{Gamma}(\alpha, \beta)$ for the gamma distribution with shape $\alpha > 0$ and \emph{rate} $\beta > 0$ (density $\frac{\beta^\alpha}{\Gamma(\alpha)} w^{\alpha-1} e^{-\beta w}$ on $(0, \infty)$), so that $R^2 = 2W$ with $W \sim \mathrm{Gamma}(D, 1)$. By orthogonal invariance of $\mathcal{N}_{\R}(0, I_{2D})$, the normalized vector $\phi := G/R$ is Haar-uniform on $\mathbb{S}^{2D-1}$ and independent of $R$. Let $\gamma_M$ denote the standard Gaussian probability measure on $\R^M$, $\Phi(x) := \Prob(Z \le x)$ the standard normal distribution function for $Z \sim \mathcal{N}(0, 1)$, $\gamma \approx 0.577216$ the Euler-Mascheroni constant, and $\psi(z) := \Gamma'(z)/\Gamma(z)$ the digamma function.
 
 \begin{lemma}[Kraus-Stinespring and Schatten-duality norm representations]\label{lem:norm}
 Let $\mathcal{E} : M_D(\C) \to M_{D'}(\C)$ be a linear map and define $\|g\|_{\mathcal{E}, r}$ by~\eqref{eq:norm-def} for $g \in \C^D$.
@@ -142,7 +142,7 @@ Since $\mathcal{E}$ is positive, for any $Y \ge 0$ and $v \in \C^D$ we have $\la
 (c) For $\mathcal{D}_2(\ketbra{g}{g}) = \diag(|g_1|^2, |g_2|^2)$ we have $\|g\|_{\mathcal{D}_2, r} = (|g_1|^{2r} + |g_2|^{2r})^{1/(2r)}$. Hence $\|e_1\|_{\mathcal{D}_2, r} = \|e_2\|_{\mathcal{D}_2, r} = 1$, while $\|e_1 + e_2\|_{\mathcal{D}_2, r} = 2^{1/(2r)} > 2$ whenever $0 < r < 1/2$.
 \end{proof}
 
-We next derive the exact dimension-free Gaussian reverse-Jensen and concentration bounds for arbitrary nonzero seminorms on $\R^M$ from the S-inequality of Lata\l{}a and Oleszkiewicz~\cite{latala1999}.
+We next record the exact dimension-free Gaussian reverse-Jensen and concentration bounds for arbitrary nonzero seminorms on $\R^M$ derived from Theorem~1 of Lata\l{}a and Oleszkiewicz~\cite{latala1999}. Note that the reverse-Jensen bound~\eqref{eq:rev-jensen} is the geometric-mean limit ($q \downarrow 0$) of Corollary~3 of Lata\l{}a and Oleszkiewicz~\cite{latala1999} (attributed there to S.~Szarek), which establishes $(\E[\|G\|^p])^{1/p}/(\E[\|G\|^q])^{1/q} \le \mu_p/\mu_q$ for $p \ge q > 0$ via the same moment-matching and single-crossing mechanism; we include a self-contained proof directly for nonzero seminorms alongside the median-based tail and $L^q$ bounds needed for Theorem~\ref{thm:resolution}.
 
 \begin{lemma}[Dimension-free Gaussian log-moment and concentration bounds]\label{lem:gauss}
 Let $M \ge 1$, let $\|\cdot\|$ be any nonzero seminorm on $\R^M$, let $G \sim \mathcal{N}(0, I_M)$, and let $Z \sim \mathcal{N}(0, 1)$. Set $M_0 := \med(\|G\|)$, $a_0 := \Phi^{-1}(3/4) \approx 0.674490 \in (2/3, 17/25)$, and for every $p > 0$ set $m_p := (\E[\|G\|^p])^{1/p}$ and $\mu_p := (\E[|Z|^p])^{1/p}$. Then $0 < M_0 < \infty$, $0 < m_p < \infty$, $\E[|\ln\|G\||^q] < \infty$ for all $q \in [1, \infty)$, and:
@@ -247,9 +247,12 @@ Let $\mathcal{E} : M_D(\C) \to M_{D'}(\C)$ be any finite-dimensional quantum cha
 Furthermore, for $r \in (1, \infty)$, the same inequality~\eqref{eq:main-nonasymp} holds for every nonzero positive linear map $\mathcal{E} : M_D(\C) \to M_{D'}(\C)$ (not necessarily completely positive or trace-preserving), with $\Srbar(\mathcal{E})$ and $\beta_r(\mathcal{E})$ defined by~\eqref{eq:def-Sbar-beta}.
 \item For every real $r \in [1/2, \infty) \setminus \{1\}$ (and for every nonzero positive linear map when $r > 1$), the random R\'enyi output entropy $S_r(\mathcal{E}(\ketbra{\phi}{\phi})) := \frac{1}{1-r}\ln\Tr(\mathcal{E}(\ketbra{\phi}{\phi})^r)$ satisfies the dimension-free variance bound
 \begin{equation}\label{eq:var-bound}
-\Var\bigl(S_r(\mathcal{E}(\ketbra{\phi}{\phi}))\bigr) \le \left(\frac{2r}{r-1}\right)^2 \Lambda_2^2,
+\Var\bigl(S_r(\mathcal{E}(\ketbra{\phi}{\phi}))\bigr)
+\le \left(\frac{2r}{r-1}\right)^2\left(\frac{\pi^2}{8} - \frac{\psi'(D)}{4}\right)
+< \left(\frac{2r}{r-1}\right)^2 \frac{\pi^2}{8}
+< \left(\frac{2r}{r-1}\right)^2 \Lambda_2^2,
 \end{equation}
-where $\Lambda_2^2 = \frac{\pi^2}{8} + (\frac{\gamma+\ln 2}{2} + \ln a_0)^2 \approx 1.291966$.
+where $\pi^2/8 \approx 1.233701$ and $\Lambda_2^2 = \frac{\pi^2}{8} + (\frac{\gamma+\ln 2}{2} + \ln a_0)^2 \approx 1.291966$.
 \end{enumerate}
 \end{theorem}
 
@@ -260,7 +263,7 @@ f'(1^+) = \lim_{r\to 1^+} \E_{\ket{\phi}}\!\left[\sum_{i=1}^{D'} q_r(\lambda_i(\
 = \E_{\ket{\phi}}\!\left[\sum_{i=1}^{D'} \lambda_i(\phi)\ln\lambda_i(\phi)\right]
 = -\overline{S}_1(\mathcal{E}).
 \]
-By L'H\^opital's rule, $\beta_1(\mathcal{E}) = \lim_{r\to 1^+}\frac{\ln f(r)}{1-r} = -\frac{f'(1^+)}{f(1)} = \overline{S}_1(\mathcal{E})$.
+Since $f(1) = 1$ and $\ln$ is differentiable at $1$ with derivative $1$, taking the right derivative of $\ln f$ at $r = 1$ gives $\beta_1(\mathcal{E}) = \lim_{r\to 1^+}\frac{\ln f(r) - \ln f(1)}{1-r} = -f'(1^+)/f(1) = \overline{S}_1(\mathcal{E})$.
 
 (b) Let $G \sim \mathcal{N}_{\R}(0, I_{2D})$, $R := \|G\|_2$, and $\phi := G/R \sim \mathrm{Haar}(\mathbb{S}^{2D-1})$, so $R$ and $\phi$ are independent. By Lemma~\ref{lem:norm}(a) (or Lemma~\ref{lem:norm}(b) for a nonzero positive linear map with $r > 1$), $\|\cdot\|_{\mathcal{E}, r}$ is a continuous nonzero seminorm on $\R^{2D}$. By positive homogeneity of degree $1$,
 \begin{equation}\label{eq:radial-split}
@@ -283,11 +286,7 @@ where strict positivity follows from strict Jensen's inequality because $W^r$ is
 \]
 Observing that $\sgn(r-1)(\Srbar(\mathcal{E}) - \beta_r(\mathcal{E})) = \frac{1}{|r-1|}\bigl(\ln\E[\Tr(\mathcal{E}(\ketbra{\phi}{\phi})^r)] - \E[\ln\Tr(\mathcal{E}(\ketbra{\phi}{\phi})^r)]\bigr)$ completes the proof of~\eqref{eq:main-nonasymp}.
 
-(c) Taking logarithms of~\eqref{eq:radial-split} gives $\ln\|G\|_{\mathcal{E}, r} = \ln\|\phi\|_{\mathcal{E}, r} + \ln R$, a sum of two independent square-integrable random variables. Consequently,
-\[
-\Var(\ln\|\phi\|_{\mathcal{E}, r}) = \Var(\ln\|G\|_{\mathcal{E}, r}) - \Var(\ln R) \le \Var(\ln\|G\|_{\mathcal{E}, r}) \le \E\!\left[\left(\ln\frac{\|G\|_{\mathcal{E}, r}}{M_0}\right)^2\right] \le \Lambda_2^2,
-\]
-where the final step is Lemma~\ref{lem:gauss}(b) at $q = 2$. Since $S_r(\mathcal{E}(\ketbra{\phi}{\phi})) = \frac{2r}{1-r}\ln\|\phi\|_{\mathcal{E}, r}$, multiplying by $(2r/(r-1))^2$ gives~\eqref{eq:var-bound}.
+(c) Taking logarithms of~\eqref{eq:radial-split} gives $\ln\|G\|_{\mathcal{E}, r} = \ln\|\phi\|_{\mathcal{E}, r} + \ln R$, a sum of two independent square-integrable random variables (square integrability of $\ln\|\phi\|_{\mathcal{E}, r}$ follows by subtraction from Lemma~\ref{lem:gauss}(b)). Because $R^2 = 2W$ with $W \sim \mathrm{Gamma}(D, 1)$, we have $\Var(\ln R) = \frac{1}{4}\Var(\ln W) = \frac{1}{4}\psi'(D) > 0$. Moreover, for $Y := \ln\|G\|_{\mathcal{E}, r}$, the tail bounds~\eqref{eq:log-tails} ensure $\E[e^{pY}] < \infty$ for all $p \in (-1, \infty)$, so the cumulant generating function $\kappa_Y(p) := \ln\E[e^{pY}]$ is smooth on $(-1, \infty)$ with $\kappa_Y(p) - p\,\E[Y] = \frac{p^2}{2}\Var(Y) + O(p^3)$ as $p \to 0^+$. Dividing~\eqref{eq:rev-jensen} by $p^2/2$ and sending $p \to 0^+$ yields $\Var(\ln\|G\|_{\mathcal{E}, r}) \le \Var(\ln|Z|) = \frac{\pi^2}{8} < \Lambda_2^2$. Subtracting $\Var(\ln R) = \psi'(D)/4$ and multiplying by $(2r/(r-1))^2$ gives~\eqref{eq:var-bound}.
 \end{proof}
 
 \begin{remark}[Boundary case $D = 1$]
@@ -334,9 +333,14 @@ In particular, $Z_n \to 0$ almost surely and in $L^q$ for every $q \in [1, \inft
 \begin{proof}
 (a) For each $n \ge 1$, $\mathcal{A}^{\otimes n} : M_{d^n}(\C) \to M_{(d')^n}(\C)$ is a finite-dimensional CPTP quantum channel. Applying Theorem~\ref{thm:nonasymp}(a) and (b) to $\mathcal{E} = \mathcal{A}^{\otimes n}$ and dividing by $n$ gives the stated finite-$n$ bound. Since $C_{\mathrm{LO}}(r)/n \to 0$ as $n \to \infty$, the sequences $\frac{1}{n}\Srbar(\mathcal{A}^{\otimes n})$ and $\frac{1}{n}\beta_r(\mathcal{A}^{\otimes n})$ have identical $\liminf$, $\limsup$, and limit behavior.
 
-(b) Fix $n \ge 1$, write $\mathcal{E}_n := \mathcal{A}^{\otimes n}$ and $D := d^n$, and realize $\phi_n = G_n / \|G_n\|_2$ with $G_n \sim \mathcal{N}_{\R}(0, I_{2D})$. Let $m_{2r}(\mathcal{E}_n) := (\E[\|G_n\|_{\mathcal{E}_n, r}^{2r}])^{1/(2r)}$ and $m_{2r}(\mathrm{Eucl}) := (\E[\|G_n\|_2^{2r}])^{1/(2r)}$, and let $M_0(\mathcal{E}_n) := \med(\|G_n\|_{\mathcal{E}_n, r})$ and $M_0(\mathrm{Eucl}) := \med(\|G_n\|_2)$. By~\eqref{eq:radial-split} and independence of $\phi_n$ and $\|G_n\|_2$, we have $\E[\Tr(\mathcal{E}_n(\ketbra{\phi_n}{\phi_n})^r)] = (m_{2r}(\mathcal{E}_n)/m_{2r}(\mathrm{Eucl}))^{2r}$, whence the exact identity
+(b) Fix $n \ge 1$, write $\mathcal{E}_n := \mathcal{A}^{\otimes n}$ and $D := d^n$. Because the single-$n$ distributional bounds~\eqref{eq:Lp-rate} and~\eqref{eq:exp-tail} depend only on the marginal law of $\ket{\phi_n}$, we represent that marginal as $\phi_n \stackrel{d}{=} G_n / \|G_n\|_2$ with $G_n \sim \mathcal{N}_{\R}(0, I_{2D})$ on an auxiliary Gaussian space. Set $m_{2r}(\mathcal{E}_n) := (\E[\|G_n\|_{\mathcal{E}_n, r}^{2r}])^{1/(2r)}$, $m_{2r}(\mathrm{Eucl}) := (\E[\|G_n\|_2^{2r}])^{1/(2r)}$, $M_0(\mathcal{E}_n) := \med(\|G_n\|_{\mathcal{E}_n, r})$, and $M_0(\mathrm{Eucl}) := \med(\|G_n\|_2)$. By~\eqref{eq:radial-split} and independence of $\phi_n$ and $\|G_n\|_2$,
+\[
+\E\bigl[\Tr\bigl(\mathcal{E}_n(\ketbra{\phi_n}{\phi_n})^r\bigr)\bigr]
+= \left(\frac{m_{2r}(\mathcal{E}_n)}{m_{2r}(\mathrm{Eucl})}\right)^{2r},
+\]
+whence the exact distributional identity
 \begin{equation}\label{eq:exact-Zn}
-Z_n = \frac{2r}{(1-r)n}\left(\ln\frac{\|G_n\|_{\mathcal{E}_n, r}}{m_{2r}(\mathcal{E}_n)} - \ln\frac{\|G_n\|_2}{m_{2r}(\mathrm{Eucl})}\right).
+Z_n \stackrel{d}{=} \frac{2r}{(1-r)n}\left(\ln\frac{\|G_n\|_{\mathcal{E}_n, r}}{m_{2r}(\mathcal{E}_n)} - \ln\frac{\|G_n\|_2}{m_{2r}(\mathrm{Eucl})}\right).
 \end{equation}
 For any nonzero seminorm $\|\cdot\|$ on $\R^{2D}$ with median $M_0$ and $L_{2r}$ norm $m_{2r}$, Lemma~\ref{lem:gauss}(b) gives $|\ln(m_{2r}/M_0)| \le K_0(r)$ and $\|\ln(\|G_n\|/M_0)\|_{L^q} \le \Lambda_q$, so by the triangle inequality,
 \[
@@ -347,10 +351,10 @@ Applying this to both $\|\cdot\|_{\mathcal{E}_n, r}$ and $\|\cdot\|_2$ in~\eqref
 Similarly, setting $U_n := \ln(\|G_n\|_{\mathcal{E}_n, r}/m_{2r}(\mathcal{E}_n))$ and $V_n := \ln(\|G_n\|_2/m_{2r}(\mathrm{Eucl}))$, the union bound on~\eqref{eq:exact-Zn} shows that $|Z_n| > \varepsilon$ implies $|U_n| > u$ or $|V_n| > u$, where $u := \frac{|r-1|}{4r}\varepsilon n$. Whenever $u > K_0(r)$, $|\ln(\|G_n\|/m_{2r})| > u$ implies $|\ln(\|G_n\|/M_0)| > u - K_0(r) > 0$, whose probability is bounded by~\eqref{eq:log-tails}. Combining the two terms yields~\eqref{eq:exp-tail}. Because the right-hand side of~\eqref{eq:exp-tail} decays exponentially in $n$, $\sum_{n=1}^\infty \Prob(|Z_n| > \varepsilon) < \infty$ for every $\varepsilon > 0$; the first Borel-Cantelli lemma therefore gives $Z_n \to 0$ almost surely.
 \end{proof}
 
-As an immediate corollary, we close the entire open gap $(c_r, d_r)$ in King and Moser's analysis of the qubit depolarizing channel $\Delta_\lambda(\rho) := \lambda\rho + \frac{1-\lambda}{2}I$ (which is CPTP for $\lambda \in [-1/3, 1]$ and entanglement-breaking for $\lambda \in [-1/3, 1/3]$~\cite{ruskai2002}).
+As an immediate corollary, we close the entire open gap $(c_r, d_r)$ in King and Moser's analysis of the qubit depolarizing channel $\Delta_\lambda(X) := \lambda X + \frac{1-\lambda}{2}\Tr(X)I$ (which is CPTP for $\lambda \in [-1/3, 1]$~\cite{ruskai2002} and entanglement-breaking for $\lambda \in [-1/3, 1/3]$~\cite{ruskai2003}).
 
 \begin{theorem}[Full closure of the King and Moser qubit depolarizing gap]\label{thm:depol}
-Let $\Delta_\lambda(\rho) = \lambda \rho + \frac{1-\lambda}{2}I$ be the qubit depolarizing channel.
+Let $\Delta_\lambda(X) = \lambda X + \frac{1-\lambda}{2}\Tr(X)I$ be the qubit depolarizing channel.
 \begin{enumerate}[label=(\alph*), leftmargin=2.2em]
 \item For all $\lambda \in [-1/3, 1]$ and all real $r \in [1/2, \infty)$, $\Srreg(\Delta_\lambda) = \brreg(\Delta_\lambda)$.
 \item For all $\lambda \in [0, 1]$ and all integers $r \ge 2$, the regularized average R\'enyi output entropy (in bits, base-2 logarithm) exists as a genuine limit and equals
@@ -364,12 +368,12 @@ and for any sequence of Haar-random pure states $\ket{\phi_n} \in (\C^2)^{\otime
 \frac{1}{n}S_r\bigl(\Delta_\lambda^{\otimes n}(\ketbra{\phi_n}{\phi_n})\bigr) \longrightarrow \brreg(\Delta_\lambda)
 \qquad\text{almost surely and in } L^q\text{ for all } q \in [1, \infty).
 \]
-In particular, for every integer $r \ge 2$, equality holds across the entire formerly open interval $(c_r, d_r)$ of King and Moser's Theorem~3(b) and Table~1, and the unique non-analytic transition point of $\lambda \mapsto \Srreg(\Delta_\lambda)$ on $[0, 1]$ is $\lambda_r = c_r \in (1/3, 1/\sqrt{3}]$, the unique root of $(\frac{1+3\lambda}{2})^r + 3(\frac{1-\lambda}{2})^r = 2$ (for example, $\lambda_2 = 1/\sqrt{3}$ and $\lambda_3 = 1/2$).
+In particular, for every integer $r \ge 2$, equality holds across the entire formerly open interval $(c_r, d_r)$ of King and Moser's Theorem~6(b) and Table~1 (where $c_r$ solves $h_r(c_r) = 2$ with $h_r(\lambda) := (\frac{1+3\lambda}{2})^r + 3(\frac{1-\lambda}{2})^r$ and $d_r \in (c_r, 1)$ solves $\frac{(1+3d_r)^r + 3(1-d_r)^r}{4^r} = \frac{1-d_r}{2} + \frac{d_r}{\sqrt{2}}$), and the unique non-analytic transition point of $\lambda \mapsto \Srreg(\Delta_\lambda)$ on $[0, 1]$ is $\lambda_r = c_r \in (1/3, 1/\sqrt{3}]$ (for example, $\lambda_2 = 1/\sqrt{3}$ and $\lambda_3 = 1/2$).
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Part (a) follows immediately from Theorem~\ref{thm:resolution}(a) because $\Delta_\lambda$ is CPTP for all $\lambda \in [-1/3, 1]$. For part (b), King and Moser's Theorem~3(a)~\cite{kingmoser2011} proves that $\lim_{n\to\infty}\frac{1}{n}\beta_r(\Delta_\lambda^{\otimes n})$ exists and equals~\eqref{eq:km-depol} for all integers $r \ge 2$ and all $\lambda \in [0, 1]$. Theorem~\ref{thm:resolution}(a) and (b) immediately transfer this limit to $\frac{1}{n}\Srbar(\Delta_\lambda^{\otimes n})$ and to the random variables $\frac{1}{n}S_r(\Delta_\lambda^{\otimes n}(\ketbra{\phi_n}{\phi_n}))$ almost surely and in $L^q$. On $[0, 1]$, the function $h_r(\lambda) := (\frac{1+3\lambda}{2})^r + 3(\frac{1-\lambda}{2})^r$ has derivative $h_r'(\lambda) = \frac{3r}{2}\bigl((\frac{1+3\lambda}{2})^{r-1} - (\frac{1-\lambda}{2})^{r-1}\bigr) > 0$ for $\lambda \in (0, 1]$, with $h_r(1/3) = 1 + 3(1/3)^r \le 4/3 < 2$ (for $r \ge 2$) and $h_r(1) = 2^r \ge 4 > 2$; hence $\lambda_r = c_r \in (1/3, 1/\sqrt{3}]$ is unique and is the sole point of non-differentiability of $\lambda \mapsto \Srreg(\Delta_\lambda)$ on $[0, 1]$.
+Part (a) follows immediately from Theorem~\ref{thm:resolution}(a) because $\Delta_\lambda$ is CPTP for all $\lambda \in [-1/3, 1]$. For part (b), King and Moser's Theorem~6(a)~\cite{kingmoser2011} proves that $\lim_{n\to\infty}\frac{1}{n}\beta_r(\Delta_\lambda^{\otimes n})$ exists and equals~\eqref{eq:km-depol} for all integers $r \ge 2$ and all $\lambda \in [0, 1]$. Theorem~\ref{thm:resolution}(a) and (b) immediately transfer this limit to $\frac{1}{n}\Srbar(\Delta_\lambda^{\otimes n})$ and to the random variables $\frac{1}{n}S_r(\Delta_\lambda^{\otimes n}(\ketbra{\phi_n}{\phi_n}))$ almost surely and in $L^q$. On $[0, 1]$, the function $h_r(\lambda) := (\frac{1+3\lambda}{2})^r + 3(\frac{1-\lambda}{2})^r$ has derivative $h_r'(\lambda) = \frac{3r}{2}\bigl((\frac{1+3\lambda}{2})^{r-1} - (\frac{1-\lambda}{2})^{r-1}\bigr) > 0$ for $\lambda \in (0, 1]$, with $h_r(1/3) = 1 + 3(1/3)^r \le 4/3 < 2$ (for $r \ge 2$) and $h_r(1) = 2^r \ge 4 > 2$; hence there is a unique root $\lambda_r = c_r \in (1/3, 1)$. Moreover, at $\lambda_* := 1/\sqrt{3}$ we have $h_1(\lambda_*) = h_2(\lambda_*) = 2$, and $s \mapsto h_s(\lambda_*)$ is convex on $[1, \infty)$, so $h_r(\lambda_*) \ge 2$ for every $r \ge 2$; strict monotonicity of $h_r$ in $\lambda$ therefore yields $\lambda_r \le 1/\sqrt{3}$. Because the branch above $\lambda_r$ has strictly negative derivative $-h_r'(\lambda_r)/((r-1)(\ln 2)\,h_r(\lambda_r)) < 0$ while the constant branch has derivative $0$, $\lambda_r$ is the unique point of non-differentiability of $\lambda \mapsto \Srreg(\Delta_\lambda)$ on $[0, 1]$.
 \end{proof}
 
 \begin{figure}[t]
@@ -444,30 +448,36 @@ Substituting $H_{D-1} = \psi(D) + \gamma$ yields the second equality in~\eqref{e
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_bounds.pdf}
-\caption{Comparison between the universal non-asymptotic upper bound $C_{\mathrm{LO}}(r)$ (Theorem~\ref{thm:nonasymp}) and the explicit entanglement-breaking witness limit $L(r)$ (Theorem~\ref{thm:sharp}). (a) Both bounds in nats across $r \in (1.12, 100]$, differing by at most $2\ln 2$ asymptotically. (b) The tightness ratio $C_{\mathrm{LO}}(r)/L(r)$ decreases monotonically from the pole residue ratio $(\gamma+\ln 2)/\gamma \approx 2.2008$ as $r \to 1^+$ to the asymptotic optimum $1$ as $r \to \infty$.}
+\caption{Comparison between the universal non-asymptotic upper bound $C_{\mathrm{LO}}(r)$ (Theorem~\ref{thm:nonasymp}) and the explicit entanglement-breaking witness limit $L(r)$ (Theorem~\ref{thm:sharp}). (a) Both bounds in nats across $r \in (1.12, 100]$, with $C_{\mathrm{LO}}(r) - L(r) \to 2\ln 2$ as $r \to \infty$. (b) The tightness ratio $C_{\mathrm{LO}}(r)/L(r)$ decreases from the pole residue ratio $(\gamma+\ln 2)/\gamma \approx 2.2008$ as $r \to 1^+$ toward the asymptotic optimum $1$ as $r \to \infty$.}
 \label{fig:bounds}
 \end{figure}
 
 \begin{remark}[Non-commuting limits at $r \to 1^+$ and Tkocz's complex S-inequality]
-Theorem~\ref{thm:nonasymp}(a) shows $\overline{S}_1(\mathcal{E}) - \beta_1(\mathcal{E}) = 0$ identically for every fixed finite-dimensional channel $\mathcal{E}$, whereas Theorem~\ref{thm:sharp}(c) shows $\sup_{\mathcal{E}}(\Srbar(\mathcal{E}) - \beta_r(\mathcal{E})) \ge L(r) \sim \gamma/(r-1) \to \infty$ as $r \to 1^+$. This reflects the non-commutativity of the limits $D, M \to \infty$ and $r \to 1^+$: on $\mathcal{E}_{D, M}$, taking $r \to 1^+$ first preserves $M^{1-r} \to 1$ and sends $f_M(T) \to 1$, whereas taking $M \to \infty$ first suppresses $(1-T)^r M^{1-r} \to 0$ and leaves $T^r$ whose expectation approaches $1/D \neq 1$.
+Theorem~\ref{thm:nonasymp}(a) shows $\overline{S}_1(\mathcal{E}) - \beta_1(\mathcal{E}) = 0$ identically for every fixed finite-dimensional channel $\mathcal{E}$, whereas Theorem~\ref{thm:sharp}(c) shows $\sup_{\mathcal{E}}(\Srbar(\mathcal{E}) - \beta_r(\mathcal{E})) \ge L(r) \sim \gamma/(r-1) \to \infty$ as $r \to 1^+$ (leaving the optimal residue bracketed in $[\gamma, \gamma + \ln 2]$ and the optimal $r \to \infty$ additive constant bracketed in $[\gamma - 1, \gamma + 2\ln 2 - 1]$). Even at fixed $D \ge 2$, $(r-1)L_D(r) \to H_{D-1} - \ln D > 0$ as $r \to 1^+$, yielding the stark non-commuting limits
+\[
+\lim_{r \to 1^+}\lim_{M \to \infty}\bigl(\Srbar(\mathcal{E}_{D, M}) - \beta_r(\mathcal{E}_{D, M})\bigr) = +\infty,
+\qquad
+\lim_{M \to \infty}\lim_{r \to 1^+}\bigl(\Srbar(\mathcal{E}_{D, M}) - \beta_r(\mathcal{E}_{D, M})\bigr) = 0.
+\]
+On $\mathcal{E}_{D, M}$, taking $r \to 1^+$ first preserves $M^{1-r} \to 1$ and sends $f_M(T) \to 1$, whereas taking $M \to \infty$ first suppresses $(1-T)^r M^{1-r} \to 0$ and leaves $T^r$ whose expectation approaches $1/D \neq 1$.
 
-Furthermore, Lemma~\ref{lem:norm} shows that every unit ball $\{g \in \C^D : \|g\|_{\mathcal{E}, r} \le 1\}$ is not merely $\R$-symmetric but $\C$-circular. Replacing the real strip $\{|x_1| \le a\}$ of Lata\l{}a and Oleszkiewicz~\cite{latala1999} by the complex cylinder $\{|z_1| \le a\}$ in $\C^D$ (whose radial norm $|z_1|$ satisfies $\ln\E[|z_1|^{2r}] - 2r\,\E[\ln|z_1|] = \ln\Gamma(r+1) + r\gamma = (r-1)L(r)$) would improve $C_{\mathrm{LO}}(r)$ all the way to $L(r)$, which Theorem~\ref{thm:sharp} shows is sharp. Thus, if the unrestricted complex S-inequality conjecture of Tkocz~\cite{tkocz2011} holds for all closed $\C$-circular convex sets in $\C^D$, then $L(r)$ is the exact dimension-free supremum of $\Srbar(\mathcal{E}) - \beta_r(\mathcal{E})$ over all finite-dimensional quantum channels for every $r > 1$.
+Furthermore, Lemma~\ref{lem:norm} shows that every unit ball $\{g \in \C^D : \|g\|_{\mathcal{E}, r} \le 1\}$ is not merely $\R$-symmetric but $\C$-circular. Replacing the real strip $\{|x_1| \le a\}$ of Lata\l{}a and Oleszkiewicz~\cite{latala1999} by the complex cylinder $\{|z_1| \le a\}$ in $\C^D$ (whose radial norm $|z_1|$ satisfies $\ln\E[|z_1|^{2r}] - 2r\,\E[\ln|z_1|] = \ln\Gamma(r+1) + r\gamma = (r-1)L(r)$) would improve $C_{\mathrm{LO}}(r)$ all the way to $L(r)$, which Theorem~\ref{thm:sharp} shows is sharp. Thus, if the unrestricted complex S-inequality conjecture of Tkocz~\cite{tkocz2011} (established for unconditional sets by Nayar and Tkocz~\cite{nayartkocz2013}) holds for all closed $\C$-circular convex sets in $\C^D$, then $L(r)$ is the exact dimension-free supremum of $\Srbar(\mathcal{E}) - \beta_r(\mathcal{E})$ over all finite-dimensional quantum channels for every $r > 1$.
 \end{remark}
 
 \section{Certified Numerical Constants and Verification Scope}
 
-All numerical constants, rational interval bounds, high-precision cross-checks, adversarial negative controls, and discrete algebraic proofs are archived in the accompanying MIT-licensed repository at \url{https://github.com/lluiseriksson/king-moser-average-output-entropy}. Table~\ref{tab:bounds} records zero-float rational-interval certified values of $C_{\mathrm{LO}}(r)$, $C_{\mathrm{LO}}^{(2)}(r)$, $L(r)$, and $C_{\mathrm{LO}}(r)/L(r)$; Table~\ref{tab:table1} certifies the King and Moser Table~1 gap endpoints $(c_r, d_r)$ to six decimal places; and Table~\ref{tab:lean} summarizes the exact scope of the pure \texttt{Init}-only Lean~4.36.0 formalization (verified with \texttt{-DwarningAsError=true}, zero \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}, and standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$).
+All numerical constants, rational interval bounds, high-precision cross-checks, adversarial negative controls, and discrete algebraic proofs are archived in the accompanying MIT-licensed repository at \url{https://github.com/lluiseriksson/king-moser-average-output-entropy} (tagged release \texttt{v1.1.0}). Table~\ref{tab:bounds} records zero-float rational-interval certified values of $C_{\mathrm{LO}}(r)$, $C_{\mathrm{LO}}^{(2)}(r)$, $L(r)$, and $C_{\mathrm{LO}}(r)/L(r)$; Table~\ref{tab:table1} certifies the King and Moser Table~1 gap endpoints $(c_r, d_r)$ and concentration offsets $K_0(r)$ to six decimal places; and Table~\ref{tab:lean} summarizes the exact supporting scope of the pure \texttt{Init}-only Lean~4.36.0 formalization (verified with \texttt{-DwarningAsError=true}, zero \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}, and strict axiom whitelist $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$). Every numerical cell in Tables~\ref{tab:bounds}, \ref{tab:table1}, and~\ref{tab:finiteD} is verified by row- and column-indexed parsing in the TeX parity check of \texttt{verify/verify\_zero\_float.py}.
 
 \begin{table}[htbp]
 \centering
-\caption{Zero-float exact rational-interval certified values of $C_{\mathrm{LO}}(r)$ (nats and bits), witness limit $L(r)$ (nats), and ratio $C_{\mathrm{LO}}(r)/L(r)$, matching \texttt{verify/verify\_zero\_float.py} digit-for-digit.}
+\caption{Zero-float exact rational-interval certified values of $C_{\mathrm{LO}}(r)$ (nats and bits), witness limit $L(r)$ (nats), and ratio $C_{\mathrm{LO}}(r)/L(r)$, verified cell-by-cell against \texttt{verify/verify\_zero\_float.py} ($L(1/2)$ is marked n/a because Theorem~\ref{thm:sharp} applies to $r > 1$).}
 \label{tab:bounds}
 \begin{tabular}{@{}ccccc@{}}
 \toprule
 $r$ & $C_{\mathrm{LO}}(r)$ (nats) & $C_{\mathrm{LO}}^{(2)}(r)$ (bits) & $L(r)$ (nats) & $C_{\mathrm{LO}}(r)/L(r)$ \\
 \midrule
 $1/2$ & $0.818780$ & $1.181250$ & \text{n/a} & \text{n/a} \\
-$3/2$ & $4.745800$ & $6.846742$ & \text{n/a} & \text{n/a} \\
+$3/2$ & $4.745800$ & $6.846742$ & $2.301013$ & $2.062483$ \\
 $2$   & $3.639338$ & $5.250455$ & $1.847579$ & $1.969788$ \\
 $3$   & $3.259569$ & $4.702565$ & $1.761703$ & $1.850237$ \\
 $4$   & $3.245137$ & $4.681743$ & $1.828972$ & $1.774296$ \\
@@ -490,34 +500,34 @@ $2$   & $0.577350$ & $0.731702$ & $0.154351$ & $0.685130$ \\
 $3$   & $0.500000$ & $0.834952$ & $0.334952$ & $0.846183$ \\
 $4$   & $0.457861$ & $0.878293$ & $0.420431$ & $0.975595$ \\
 $10$  & $0.381181$ & $0.952790$ & $0.571608$ & $1.408785$ \\
-$100$ & $0.337970$ & $0.995369$ & $0.657399$ & \text{n/a} \\
+$100$ & $0.337970$ & $0.995369$ & $0.657399$ & $2.544688$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{Explicit mapping between manuscript results and Lean~4.36.0 (\texttt{Init}-only) formalizations. The Gaussian S-inequality~\cite{latala1999} and Lebesgue integration steps are proved analytically in the text; Lean~4 machine-checks the discrete, algebraic, and combinatorial cores with standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$.}
+\caption{Supporting discrete and algebraic propositions machine-checked in pure \texttt{Init}-only Lean~4.36.0 (standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$). Neither Lemmas~\ref{lem:norm} and~\ref{lem:gauss} nor Theorems~\ref{thm:nonasymp}, \ref{thm:resolution}, \ref{thm:depol}, and~\ref{thm:sharp} are formalized in full analytic form in Lean~4; all real-variable, measure-theoretic, and Gaussian S-inequality~\cite{latala1999} steps are proved analytically in the text.}
 \label{tab:lean}
 \footnotesize
-\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{6.8cm}>{\raggedright\arraybackslash}p{5.4cm}@{}}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{5.6cm}@{}}
 \toprule
-Manuscript & Lean~4 declaration (\texttt{KingMoser.*}) & Certified scope \\
+Supports & Lean~4 declaration (\texttt{KingMoser.*}) & Formal Lean statement (domain \& external link) \\
 \midrule
-Lemma~\ref{lem:norm}(c) & \texttt{dephasing\_triangle\_fails\_below\_half} & $2^k > 2$ for all $k \ge 2$ ($r = 1/(2k) < 1/2$) \\
-Lemma~\ref{lem:gauss}(a) & \texttt{single\_crossing\_kernel\_nonneg} & Pointwise crossing kernel $(t_0^p - t^p)d \ge 0$ \\
-Lemma~\ref{lem:gauss}(a) & \texttt{weightedCrossingSum\_nonneg} & Nonnegativity of discrete crossing sums \\
-Theorem~\ref{thm:depol} & \texttt{depol\_r2\_identity}, \texttt{depol\_r3\_exact\_root} & $\lambda_2 = 1/\sqrt{3}$ and exact root $\lambda_3 = 1/2$ \\
-Theorem~\ref{thm:depol} & \texttt{depol\_eb\_boundary\_all\_r}, \texttt{depol\_derivative\_nonneg} & $h_r(1/3) \le 2$ and $h_r'(\lambda) \ge 0$ for all $r \ge 1$ \\
-Theorem~\ref{thm:depol} & \texttt{depol\_r2\_gap\_witness\_*}, \texttt{depol\_r3\_gap\_witness\_upper} & Nonempty gaps $(c_2, d_2)$ and $(c_3, d_3)$ \\
-Theorem~\ref{thm:sharp}(a) & \texttt{beta\_moment\_numerator} & $\mathrm{Beta}(1, D-1)$ factorial normalization \\
-Theorem~\ref{thm:sharp}(b) & \texttt{oddDoubleFact\_mul\_pow2\_eq\_\allowbreak centralBinom\_mul\_fact} & $(2r-1)!!\,2^r = \binom{2r}{r}r!$ for all $r \in \N$ \\
+Lemma~\ref{lem:norm}(c) & \texttt{dephasing\_triangle\_fails\_below\_half} & $\forall k \in \N,\, k \ge 2 \Rightarrow 2 < 2^k$ (discrete $r = 1/(2k)$ arithmetic; channel map external) \\
+Lemma~\ref{lem:gauss}(a) & \texttt{single\_crossing\_kernel\_nonneg} & $(t_0^p - t^p)d \ge 0$ for $t, t_0, d \in \mathbb{Z}$, $p \in \N$ under crossing sign hypotheses (real integral external) \\
+Lemma~\ref{lem:gauss}(a) & \texttt{weightedCrossingSum\_nonneg} & Nonnegativity of finite $\mathbb{Z}$-weighted crossing sums \\
+Theorem~\ref{thm:depol} & \texttt{depol\_r2\_identity}, \texttt{depol\_r3\_exact\_root} & $\mathbb{Z}$ identity $\mathrm{depolNum}\,2\,a\,b = 4(b^2+3a^2)$ and $\mathrm{depolNum}\,3\,1\,2 = 128$ (real roots external) \\
+Theorem~\ref{thm:depol} & \texttt{depol\_eb\_boundary\_all\_r}, \texttt{depol\_derivative\_nonneg} & $\forall r \ge 1,\, \mathrm{depolNum}\,r\,1\,3 \le 2\cdot 6^r$ and $(b-a)^r \le (b+3a)^r$ over $\mathbb{Z}$ (calculus external) \\
+Theorem~\ref{thm:depol} & \texttt{depol\_r2\_gap\_witness\_*}, \texttt{depol\_r3\_gap\_witness\_upper} & Closed integer inequalities bracketing $c_2, d_2, d_3$ (root definitions external) \\
+Theorem~\ref{thm:sharp}(a) & \texttt{beta\_moment\_numerator} & $\forall D \ge 2, r \in \N,\, (D-1)\,r!\,(D-2)! = r!\,(D-1)!$ (Beta integration external) \\
+Theorem~\ref{thm:sharp}(b) & \texttt{oddDoubleFact\_mul\_pow2\_eq\_\allowbreak centralBinom\_mul\_fact} & $\forall r \in \N,\, (2r-1)!!\,2^r = \binom{2r}{r}r!$ (Stirling/Gamma step external) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \appendix
-\section{Certified Finite-$D$ Witness Constants}
+\section{Certified Finite-\texorpdfstring{$D$}{D} Witness Constants}
 
 For reproducibility of Theorem~\ref{thm:nonasymp} and Theorem~\ref{thm:sharp}, Table~\ref{tab:finiteD} lists certified six-decimal values of the radial correction $\Delta_{\mathrm{rad}}(D, r)$, the finite-$D$ upper bound $C_{\mathrm{LO}, D}(r) = C_{\mathrm{LO}}(r) - \Delta_{\mathrm{rad}}(D, r)/(r-1)$, and the finite-$D$ witness limit $L_D(r) = L(r) - \Delta_{\mathrm{rad}}(D, r)/(r-1)$. Note the exact rational cancellations $C_{\mathrm{LO}, 3}(2) = 3$ and $C_{\mathrm{LO}, 4}(3) = 11/4 = 2.75$, which arise directly from $\ln 12 - \ln 12 = 0$ and $\ln 120 - \ln 120 = 0$ in~\eqref{eq:def-CLO-rad}.
 
@@ -539,7 +549,12 @@ $100$ & $4$ & $0.079345$ & $1.802524$ & $3.218689$ \\
 \end{tabular}
 \end{table}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
+
+\bibitem{aubrun2011}
+G.~Aubrun, S.~J.~Szarek, and E.~M.~Werner,
+Hastings's additivity counterexample via Dvoretzky's theorem,
+\emph{Commun.\ Math.\ Phys.}~305 (2011), 85-97.
 
 \bibitem{choi1975}
 M.-D.~Choi,
@@ -557,24 +572,34 @@ Aspects of generic entanglement,
 \emph{Commun.\ Math.\ Phys.}~265 (2006), 95-117.
 
 \bibitem{kingmoser2011}
-C.~King and M.~Moser,
+C.~King and D.~K.~Moser,
 Average output entropy for quantum channels,
-\emph{J.\ Math.\ Phys.}~52 (2011), 112202 (arXiv:1105.2282).
+\emph{J.\ Math.\ Phys.}~52 (2011), 112202 (arXiv:1105.2282v2).
 
 \bibitem{latala1999}
 R.~Lata\l{}a and K.~Oleszkiewicz,
 Gaussian measures of dilatations of convex symmetric sets,
 \emph{Ann.\ Probab.}~27 (1999), 1922-1938.
 
+\bibitem{nayartkocz2013}
+P.~Nayar and T.~Tkocz,
+The unconditional case of the complex S-inequality,
+\emph{Israel J.\ Math.}~197 (2013), 99-106 (arXiv:1202.2142).
+
 \bibitem{ruskai2002}
 M.~B.~Ruskai, S.~Szarek, and E.~Werner,
 An analysis of completely-positive trace-preserving maps on $\mathcal{M}_2$,
 \emph{Linear Algebra Appl.}~347 (2002), 159-187.
 
+\bibitem{ruskai2003}
+M.~B.~Ruskai,
+Qubit entanglement breaking channels,
+\emph{Rev.\ Math.\ Phys.}~15 (2003), 643-662 (arXiv:quant-ph/0302032).
+
 \bibitem{tkocz2011}
 T.~Tkocz,
 Gaussian measures of dilations of convex rotationally symmetric sets in $\mathbb{C}^n$,
-\emph{Electron.\ Commun.\ Probab.}~16 (2011), 405-413.
+\emph{Electron.\ Commun.\ Probab.}~16 (2011), 38-49.
 
 \end{thebibliography}
 

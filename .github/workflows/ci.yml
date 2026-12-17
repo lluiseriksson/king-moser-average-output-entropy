@@ -35,15 +35,26 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Build Lean 4.36.0 Init-only package (-DwarningAsError=true)
         working-directory: lean
+        shell: bash
         run: |
+          set -euo pipefail
           lake build
           lake env lean AuditAxioms.lean | tee axioms.log
           python3 -c '
-          import pathlib, sys
+          import pathlib, re, sys
+          allowed = {"propext", "Quot.sound"}
           log = pathlib.Path("axioms.log").read_text(encoding="utf-8")
-          for banned in ("sorryAx", "Lean.ofReduceBool", "Lean.trustCompiler", "Classical.choice"):
-              if banned in log:
-                  sys.exit(f"Banned axiom found: {banned}")
+          lines = [ln.strip() for ln in log.splitlines() if ln.strip()]
+          assert len(lines) == 20, f"Expected 20 audited declarations, got {len(lines)}"
+          for ln in lines:
+              if "does not depend on any axioms" in ln:
+                  continue
+              m = re.search(r"depends on axioms: \[([^\]]+)\]", ln)
+              assert m, f"Unrecognized axiom output line: {ln}"
+              found = {a.strip() for a in m.group(1).split(",")}
+              extra = found - allowed
+              if extra:
+                  sys.exit(f"Disallowed axioms {extra} in line: {ln}")
           for p in pathlib.Path(".").rglob("*.lean"):
               if ".lake" in p.parts:
                   continue
@@ -51,7 +62,7 @@ jobs:
               for tok in ("sorry", "admit", "native_decide"):
                   if tok in txt:
                       sys.exit(f"Banned token {tok} found in {p}")
-          print("LEAN_AUDIT_PASS")
+          print("LEAN_STRICT_WHITELIST_AUDIT_PASS")
           '
 
   latex-build:
@@ -70,8 +81,8 @@ jobs:
           python3 -c '
           import pathlib, sys
           log = pathlib.Path("main.log").read_text(encoding="utf-8", errors="replace")
-          bad = [ln for ln in log.splitlines() if any(k in ln for k in ("Overfull", "Underfull", "LaTeX Warning", "Undefined"))]
+          bad = [ln for ln in log.splitlines() if any(k in ln for k in ("Overfull", "Underfull", "Warning", "Undefined"))]
           if bad:
-              sys.exit("LaTeX warnings found:\n" + "\n".join(bad))
-          print("LATEX_CLEAN_PASS")
+              sys.exit("LaTeX warnings/issues found:\n" + "\n".join(bad))
+          print("LATEX_ZERO_WARNING_PASS")
           '
